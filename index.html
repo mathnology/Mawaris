@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cara Menghitung Warisan Islam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .arabic-text { font-family: 'Amiri', serif; font-size: 1.2em; line-height: 1.8; }
+        .gradient-bg { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .step-card { transition: all 0.3s ease; cursor: pointer; }
+        .step-card:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+        .calculation-box { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .fraction { display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px; }
+        .fraction .numerator { border-bottom: 1px solid #374151; padding: 0 4px; }
+        .fraction .denominator { padding: 0 4px; }
+        .highlight-result { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); border: 2px solid #16a34a; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+        .modal-content { background-color: white; margin: 2% auto; padding: 0; width: 95%; max-width: 1000px; border-radius: 12px; max-height: 90vh; overflow-y: auto; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-button.active { background-color: #1e40af; color: white; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-4">🧮 Cara Menghitung Warisan Islam</h1>
+            <p class="text-xl text-blue-100 mb-6">Pelajari langkah demi langkah perhitungan pembagian warisan menurut syariat</p>
+            <div class="arabic-text text-2xl text-blue-100 mb-4">
+                يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنْثَيَيْنِ
+            </div>
+            <p class="text-blue-200 italic">"Allah mensyari'atkan bagimu tentang anak-anakmu. Yaitu: bagian seorang anak laki-laki sama dengan bagian dua orang anak perempuan" (QS. An-Nisa: 11)</p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- Navigation Tabs -->
+        <div class="bg-white rounded-xl card-shadow mb-8">
+            <div class="flex flex-wrap border-b">
+                <button class="tab-button px-6 py-4 font-semibold text-gray-600 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-500 active" onclick="showTab('langkah')">
+                    📋 Langkah Perhitungan
+                </button>
+                <button class="tab-button px-6 py-4 font-semibold text-gray-600 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-500" onclick="showTab('contoh')">
+                    📊 Contoh Kasus
+                </button>
+                <button class="tab-button px-6 py-4 font-semibold text-gray-600 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-500" onclick="showTab('kalkulator')">
+                    🧮 Kalkulator Interaktif
+                </button>
+                <button class="tab-button px-6 py-4 font-semibold text-gray-600 hover:text-blue-600 border-b-2 border-transparent hover:border-blue-500" onclick="showTab('tabel')">
+                    📋 Tabel Referensi
+                </button>
+            </div>
+
+            <!-- Langkah Perhitungan Tab -->
+            <div id="langkah" class="tab-content active p-6">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Langkah-langkah Menghitung Warisan</h2>
+                
+                <div class="space-y-6">
+                    <!-- Step 1 -->
+                    <div class="step-card bg-gradient-to-r from-blue-50 to-blue-100 border-2 border-blue-200 rounded-xl p-6" onclick="showStepDetail(1)">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg mr-4">1</div>
+                            <h3 class="text-2xl font-bold text-blue-800">Identifikasi Ahli Waris</h3>
+                        </div>
+                        <p class="text-blue-700 mb-4">Tentukan siapa saja yang berhak menerima warisan dan klasifikasikan mereka</p>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white p-3 rounded border-l-4 border-blue-400">
+                                <h4 class="font-semibold text-blue-700">Dzawil Furudh</h4>
+                                <p class="text-sm text-blue-600">Bagian tertentu</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border-l-4 border-blue-400">
+                                <h4 class="font-semibold text-blue-700">Asabah</h4>
+                                <p class="text-sm text-blue-600">Sisa harta</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border-l-4 border-blue-400">
+                                <h4 class="font-semibold text-blue-700">Dzawil Arham</h4>
+                                <p class="text-sm text-blue-600">Kerabat jauh</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-card bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-200 rounded-xl p-6" onclick="showStepDetail(2)">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-green-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg mr-4">2</div>
+                            <h3 class="text-2xl font-bold text-green-800">Tentukan Bagian Dzawil Furudh</h3>
+                        </div>
+                        <p class="text-green-700 mb-4">Hitung bagian yang sudah ditetapkan dalam Al-Quran dan Hadits</p>
+                        <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+                            <div class="bg-white p-3 rounded text-center border-2 border-green-200">
+                                <div class="text-xl font-bold text-green-700">1/2</div>
+                                <div class="text-xs text-green-600">Setengah</div>
+                            </div>
+                            <div class="bg-white p-3 rounded text-center border-2 border-green-200">
+                                <div class="text-xl font-bold text-green-700">1/4</div>
+                                <div class="text-xs text-green-600">Seperempat</div>
+                            </div>
+                            <div class="bg-white p-3 rounded text-center border-2 border-green-200">
+                                <div class="text-xl font-bold text-green-700">1/8</div>
+                                <div class="text-xs text-green-600">Seperdelapan</div>
+                            </div>
+                            <div class="bg-white p-3 rounded text-center border-2 border-green-200">
+                                <div class="text-xl font-bold text-green-700">2/3</div>
+                                <div class="text-xs text-green-600">Dua pertiga</div>
+                            </div>
+                            <div class="bg-white p-3 rounded text-center border-2 border-green-200">
+                                <div class="text-xl font-bold text-green-700">1/3</div>
+                                <div class="text-xs text-green-600">Sepertiga</div>
+                            </div>
+                            <div class="bg-white p-3 rounded text-center border-2 border-green-200">
+                                <div class="text-xl font-bold text-green-700">1/6</div>
+                                <div class="text-xs text-green-600">Seperenam</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-card bg-gradient-to-r from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl p-6" onclick="showStepDetail(3)">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-yellow-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg mr-4">3</div>
+                            <h3 class="text-2xl font-bold text-yellow-800">Cari Penyebut Persekutuan</h3>
+                        </div>
+                        <p class="text-yellow-700 mb-4">Tentukan KPK (Kelipatan Persekutuan Kecil) dari semua penyebut bagian</p>
+                        <div class="bg-white p-4 rounded border-l-4 border-yellow-400">
+                            <h4 class="font-semibold text-yellow-700 mb-2">Contoh:</h4>
+                            <p class="text-yellow-600 text-sm">Bagian: 1/2, 1/4, 1/6 → Penyebut: 2, 4, 6 → KPK = 12</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="step-card bg-gradient-to-r from-purple-50 to-purple-100 border-2 border-purple-200 rounded-xl p-6" onclick="showStepDetail(4)">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-purple-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg mr-4">4</div>
+                            <h3 class="text-2xl font-bold text-purple-800">Hitung Total Bagian</h3>
+                        </div>
+                        <p class="text-purple-700 mb-4">Jumlahkan semua bagian dzawil furudh setelah disamakan penyebutnya</p>
+                        <div class="bg-white p-4 rounded border-l-4 border-purple-400">
+                            <h4 class="font-semibold text-purple-700 mb-2">Kemungkinan Hasil:</h4>
+                            <ul class="list-disc list-inside text-purple-600 text-sm space-y-1">
+                                <li><strong>Total = Penyebut:</strong> Tidak ada sisa untuk asabah</li>
+                                <li><strong>Total < Penyebut:</strong> Ada sisa untuk asabah atau radd</li>
+                                <li><strong>Total > Penyebut:</strong> Terjadi aul (pengurangan proporsional)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="step-card bg-gradient-to-r from-red-50 to-red-100 border-2 border-red-200 rounded-xl p-6" onclick="showStepDetail(5)">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-red-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg mr-4">5</div>
+                            <h3 class="text-2xl font-bold text-red-800">Bagikan Sisa untuk Asabah</h3>
+                        </div>
+                        <p class="text-red-700 mb-4">Berikan sisa harta kepada asabah sesuai urutan prioritas</p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white p-3 rounded border-l-4 border-red-400">
+                                <h4 class="font-semibold text-red-700">Urutan Asabah:</h4>
+                                <ol class="list-decimal list-inside text-red-600 text-sm space-y-1">
+                                    <li>Keturunan (anak, cucu)</li>
+                                    <li>Asal (ayah, kakek)</li>
+                                    <li>Saudara</li>
+                                    <li>Paman & keturunannya</li>
+                                </ol>
+                            </div>
+                            <div class="bg-white p-3 rounded border-l-4 border-red-400">
+                                <h4 class="font-semibold text-red-700">Aturan Pembagian:</h4>
+                                <ul class="list-disc list-inside text-red-600 text-sm space-y-1">
+                                    <li>Yang lebih dekat menghalangi yang jauh</li>
+                                    <li>Yang lebih kuat menghalangi yang lemah</li>
+                                    <li>Laki-laki 2x bagian perempuan (asabah bil ghair)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="step-card bg-gradient-to-r from-indigo-50 to-indigo-100 border-2 border-indigo-200 rounded-xl p-6" onclick="showStepDetail(6)">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-indigo-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg mr-4">6</div>
+                            <h3 class="text-2xl font-bold text-indigo-800">Hitung Nilai Rupiah</h3>
+                        </div>
+                        <p class="text-indigo-700 mb-4">Konversi bagian pecahan menjadi nilai rupiah berdasarkan total harta</p>
+                        <div class="bg-white p-4 rounded border-l-4 border-indigo-400">
+                            <h4 class="font-semibold text-indigo-700 mb-2">Rumus:</h4>
+                            <p class="text-indigo-600 text-sm">Bagian Ahli Waris = (Bagian Pecahan ÷ Total Bagian) × Total Harta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contoh Kasus Tab -->
+            <div id="contoh" class="tab-content p-6">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Contoh Perhitungan Kasus</h2>
+                
+                <div class="space-y-8">
+                    <!-- Contoh 1: Kasus Sederhana -->
+                    <div class="bg-white border-2 border-blue-200 rounded-xl p-6">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-4">🏠 Kasus 1: Perhitungan Sederhana</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-700 mb-3">Data Kasus:</h4>
+                                <ul class="space-y-2 text-blue-600">
+                                    <li><strong>Muwarris:</strong> Seorang ayah meninggal dunia</li>
+                                    <li><strong>Harta:</strong> Rp 120.000.000</li>
+                                    <li><strong>Ahli Waris:</strong></li>
+                                    <ul class="list-disc list-inside ml-4 space-y-1">
+                                        <li>Istri</li>
+                                        <li>2 anak laki-laki</li>
+                                    </ul>
+                                </ul>
+                            </div>
+                            
+                            <div class="calculation-box p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-700 mb-3">Langkah Perhitungan:</h4>
+                                
+                                <div class="space-y-3 text-sm">
+                                    <div class="bg-white p-3 rounded border-l-2 border-blue-400">
+                                        <strong>Step 1: Identifikasi</strong>
+                                        <ul class="list-disc list-inside text-gray-600 mt-1">
+                                            <li>Istri → Dzawil Furudh</li>
+                                            <li>2 anak laki-laki → Asabah</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-white p-3 rounded border-l-2 border-green-400">
+                                        <strong>Step 2: Bagian Dzawil Furudh</strong>
+                                        <p class="text-gray-600 mt-1">Istri = 1/8 (karena ada anak)</p>
+                                    </div>
+                                    
+                                    <div class="bg-white p-3 rounded border-l-2 border-yellow-400">
+                                        <strong>Step 3: Penyebut Persekutuan</strong>
+                                        <p class="text-gray-600 mt-1">Penyebut = 8</p>
+                                    </div>
+                                    
+                                    <div class="bg-white p-3 rounded border-l-2 border-purple-400">
+                                        <strong>Step 4: Total Bagian</strong>
+                                        <p class="text-gray-600 mt-1">Istri = 1/8, Sisa = 7/8 untuk asabah</p>
+                                    </div>
+                                    
+                                    <div class="bg-white p-3 rounded border-l-2 border-red-400">
+                                        <strong>Step 5: Bagian Asabah</strong>
+                                        <p class="text-gray-600 mt-1">2 anak laki-laki = 7/8 ÷ 2 = 7/16 masing-masing</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-result p-4 rounded-lg mt-6">
+                            <h4 class="font-semibold text-green-800 mb-3">💰 Hasil Perhitungan:</h4>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="bg-white p-3 rounded text-center">
+                                    <div class="text-lg font-bold text-green-700">Istri</div>
+                                    <div class="text-sm text-gray-600">1/8 × 120jt</div>
+                                    <div class="text-xl font-bold text-green-800">Rp 15.000.000</div>
+                                </div>
+                                <div class="bg-white p-3 rounded text-center">
+                                    <div class="text-lg font-bold text-green-700">Anak Laki-laki 1</div>
+                                    <div class="text-sm text-gray-600">7/16 × 120jt</div>
+                                    <div class="text-xl font-bold text-green-800">Rp 52.500.000</div>
+                                </div>
+                                <div class="bg-white p-3 rounded text-center">
+                                    <div class="text-lg font-bold text-green-700">Anak Laki-laki 2</div>
+                                    <div class="text-sm text-gray-600">7/16 × 120jt</div>
+                                    <div class="text-xl font-bold text-green-800">Rp 52.500.000</div>
+                                </div>
+                            </div>
+                            <div class="text-center mt-4 p-2 bg-green-100 rounded">
+                                <strong class="text-green-800">Total: Rp 120.000.000 ✓</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh 2: Kasus dengan Aul -->
+                    <div class="bg-white border-2 border-red-200 rounded-xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-4">⚖️ Kasus 2: Kasus Aul (Kelebihan Bagian)</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-red-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-700 mb-3">Data Kasus:</h4>
+                                <ul class="space-y-2 text-red-600">
+                                    <li><strong>Muwarris:</strong> Seorang ibu meninggal dunia</li>
+                                    <li><strong>Harta:</strong> Rp 240.000.000</li>
+                                    <li><strong>Ahli Waris:</strong></li>
+                                    <ul class="list-disc list-inside ml-4 space-y-1">
+                                        <li>Suami</li>
+                                        <li>2 anak perempuan</li>
+                                        <li>Ayah</li>
+                                        <li>Ibu</li>
+                                    </ul>
+                                </ul>
+                            </div>
+                            
+                            <div class="calculation-box p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-700 mb-3">Langkah Perhitungan:</h4>
+                                
+                                <div class="space-y-3 text-sm">
+                                    <div class="bg-white p-3 rounded border-l-2 border-blue-400">
+                                        <strong>Step 1: Bagian Normal</strong>
+                                        <ul class="list-disc list-inside text-gray-600 mt-1">
+                                            <li>Suami = 1/4 = 6/24</li>
+                                            <li>2 anak perempuan = 2/3 = 16/24</li>
+                                            <li>Ayah = 1/6 = 4/24</li>
+                                            <li>Ibu = 1/6 = 4/24</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-white p-3 rounded border-l-2 border-red-400">
+                                        <strong>Step 2: Total Bagian</strong>
+                                        <p class="text-gray-600 mt-1">6 + 16 + 4 + 4 = 30/24 (Aul!)</p>
+                                    </div>
+                                    
+                                    <div class="bg-white p-3 rounded border-l-2 border-yellow-400">
+                                        <strong>Step 3: Penyesuaian Aul</strong>
+                                        <p class="text-gray-600 mt-1">Penyebut berubah dari 24 menjadi 30</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-result p-4 rounded-lg mt-6">
+                            <h4 class="font-semibold text-red-800 mb-3">💰 Hasil Setelah Aul:</h4>
+                            <div class="grid md:grid-cols-4 gap-3">
+                                <div class="bg-white p-3 rounded text-center">
+                                    <div class="text-lg font-bold text-red-700">Suami</div>
+                                    <div class="text-sm text-gray-600">6/30 × 240jt</div>
+                                    <div class="text-xl font-bold text-red-800">Rp 48.000.000</div>
+                                </div>
+                                <div class="bg-white p-3 rounded text-center">
+                                    <div class="text-lg font-bold text-red-700">2 Anak Perempuan</div>
+                                    <div class="text-sm text-gray-600">16/30 × 240jt</div>
+                                    <div class="text-xl font-bold text-red-800">Rp 128.000.000</div>
+                                </div>
+                                <div class="bg-white p-3 rounded text-center">
+                                    <div class="text-lg font-bold text-red-700">Ayah</div>
+                                    <div class="text-sm text-gray-600">4/30 × 240jt</div>
+                                    <div class="text-xl font-bold text-red-800">Rp 32.000.000</div>
+                                </div>
+                                <div class="bg-white p-3 rounded text-center">
+                                    <div class="text-lg font-bold text-red-700">Ibu</div>
+                                    <div class="text-sm text-gray-600">4/30 × 240jt</div>
+                                    <div class="text-xl font-bold text-red-800">Rp 32.000.000</div>
+                                </div>
+                            </div>
+                            <div class="text-center mt-4 p-2 bg-red-100 rounded">
+                                <strong class="text-red-800">Total: Rp 240.000.000 ✓ (Semua bagian dikurangi proporsional)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh 3: Kasus dengan Radd -->
+                    <div class="bg-white border-2 border-green-200 rounded-xl p-6">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4">🔄 Kasus 3: Kasus Radd (Pengembalian Sisa)</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-700 mb-3">Data Kasus:</h4>
+                                <ul class="space-y-2 text-green-600">
+                                    <li><strong>Muwarris:</strong> Seorang ayah meninggal dunia</li>
+                                    <li><strong>Harta:</strong> Rp 180.000.000</li>
+                                    <li><strong>Ahli Waris:</strong></li>
+                                    <ul class="list-disc list-inside ml-4 space-y-1">
+                                        <li>1 anak perempuan</li>
+                                        <li>Ibu</li>
+                                    </ul>
+                                </ul>
+                            </div>
+                            
+                            <div class="calculation-box p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-700 mb-3">Langkah Perhitungan:</h4>
+                                
+                                <div class="space-y-3 text-sm">
+                                    <div class="bg-white p-3 rounded border-l-2 border-blue-400">
+                                        <strong>Step 1: Bagian Normal</strong>
+                                        <ul class="list-disc list-inside text-gray-600 mt-1">
+                                            <li>Anak perempuan = 1/2 = 3/6</li>
+                                            <li>Ibu = 1/6 = 1/6</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-white p-3 rounded border-l-2 border-green-400">
+                                        <strong>Step 2: Total Bagian</strong>
+                                        <p class="text-gray-600 mt-1">3/6 + 1/6 = 4/6 = 2/3</p>
+                                    </div>
+                                    
+                                    <div class="bg-white p-3 rounded border-l-2 border-yellow-400">
+                                        <strong>Step 3: Sisa untuk Radd</strong>
+                                        <p class="text-gray-600 mt-1">Sisa = 1 - 2/3 = 1/3</p>
+                                    </div>
+                                    
+                                    <div class="bg-white p-3 rounded border-l-2 border-purple-400">
+                                        <strong>Step 4: Pembagian Radd</strong>
+                                        <p class="text-gray-600 mt-1">Sisa dibagi sesuai proporsi awal (3:1)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-result p-4 rounded-lg mt-6">
+                            <h4 class="font-semibold text-green-800 mb-3">💰 Hasil Setelah Radd:</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white p-4 rounded text-center">
+                                    <div class="text-lg font-bold text-green-700">Anak Perempuan</div>
+                                    <div class="text-sm text-gray-600">Bagian awal: 1/2</div>
+                                    <div class="text-sm text-gray-600">Radd: 3/4 dari sisa 1/3</div>
+                                    <div class="text-sm text-gray-600">Total: 3/4 × 180jt</div>
+                                    <div class="text-xl font-bold text-green-800">Rp 135.000.000</div>
+                                </div>
+                                <div class="bg-white p-4 rounded text-center">
+                                    <div class="text-lg font-bold text-green-700">Ibu</div>
+                                    <div class="text-sm text-gray-600">Bagian awal: 1/6</div>
+                                    <div class="text-sm text-gray-600">Radd: 1/4 dari sisa 1/3</div>
+                                    <div class="text-sm text-gray-600">Total: 1/4 × 180jt</div>
+                                    <div class="text-xl font-bold text-green-800">Rp 45.000.000</div>
+                                </div>
+                            </div>
+                            <div class="text-center mt-4 p-2 bg-green-100 rounded">
+                                <strong class="text-green-800">Total: Rp 180.000.000 ✓ (Sisa dikembalikan proporsional)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kalkulator Tab -->
+            <div id="kalkulator" class="tab-content p-6">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Kalkulator Warisan Interaktif</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Input Section -->
+                    <div class="bg-white border-2 border-blue-200 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4">📝 Input Data Warisan</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Total Harta Warisan (Rp)</label>
+                                <input type="number" id="totalHarta" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none" placeholder="Contoh: 240000000" value="240000000">
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Jenis Kelamin Muwarris</label>
+                                    <select id="jenisKelamin" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none">
+                                        <option value="laki-laki">Laki-laki</option>
+                                        <option value="perempuan">Perempuan</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Status Pernikahan</label>
+                                    <select id="statusNikah" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none">
+                                        <option value="menikah">Menikah</option>
+                                        <option value="tidak-menikah">Tidak Menikah</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="border-t pt-4">
+                                <h4 class="font-semibold text-gray-700 mb-3">Ahli Waris:</h4>
+                                
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <label class="text-sm text-gray-600">Suami/Istri</label>
+                                            <input type="number" id="pasangan" min="0" max="1" value="1" class="w-16 p-2 border border-gray-300 rounded text-center">
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <label class="text-sm text-gray-600">Anak Laki-laki</label>
+                                            <input type="number" id="anakLaki" min="0" value="0" class="w-16 p-2 border border-gray-300 rounded text-center">
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <label class="text-sm text-gray-600">Anak Perempuan</label>
+                                            <input type="number" id="anakPerempuan" min="0" value="2" class="w-16 p-2 border border-gray-300 rounded text-center">
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <label class="text-sm text-gray-600">Ayah</label>
+                                            <input type="number" id="ayah" min="0" max="1" value="1" class="w-16 p-2 border border-gray-300 rounded text-center">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <label class="text-sm text-gray-600">Ibu</label>
+                                            <input type="number" id="ibu" min="0" max="1" value="1" class="w-16 p-2 border border-gray-300 rounded text-center">
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <label class="text-sm text-gray-600">Saudara Laki-laki</label>
+                                            <input type="number" id="saudaraLaki" min="0" value="0" class="w-16 p-2 border border-gray-300 rounded text-center">
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <label class="text-sm text-gray-600">Saudara Perempuan</label>
+                                            <input type="number" id="saudaraPerempuan" min="0" value="0" class="w-16 p-2 border border-gray-300 rounded text-center">
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <label class="text-sm text-gray-600">Kakek</label>
+                                            <input type="number" id="kakek" min="0" max="1" value="0" class="w-16 p-2 border border-gray-300 rounded text-center">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button onclick="hitungWarisan()" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                                🧮 Hitung Warisan
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Result Section -->
+                    <div class="bg-white border-2 border-green-200 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-4">📊 Hasil Perhitungan</h3>
+                        <div id="hasilKalkulator" class="text-center text-gray-500 py-8">
+                            Masukkan data dan klik "Hitung Warisan" untuk melihat hasil
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Referensi Tab -->
+            <div id="tabel" class="tab-content p-6">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Tabel Referensi Bagian Warisan</h2>
+                
+                <div class="space-y-6">
+                    <!-- Tabel Dzawil Furudh -->
+                    <div class="bg-white border-2 border-blue-200 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4">📋 Tabel Dzawil Furudh</h3>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border border-gray-300">
+                                <thead class="bg-blue-100">
+                                    <tr>
+                                        <th class="border border-gray-300 p-3 text-left">Ahli Waris</th>
+                                        <th class="border border-gray-300 p-3 text-left">Bagian</th>
+                                        <th class="border border-gray-300 p-3 text-left">Syarat</th>
+                                        <th class="border border-gray-300 p-3 text-left">Dalil</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white">
+                                    <tr>
+                                        <td class="border border-gray-300 p-3 font-semibold">Suami</td>
+                                        <td class="border border-gray-300 p-3">1/2 atau 1/4</td>
+                                        <td class="border border-gray-300 p-3">Tidak ada anak / Ada anak</td>
+                                        <td class="border border-gray-300 p-3">QS. An-Nisa: 12</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 p-3 font-semibold">Istri</td>
+                                        <td class="border border-gray-300 p-3">1/4 atau 1/8</td>
+                                        <td class="border border-gray-300 p-3">Tidak ada anak / Ada anak</td>
+                                        <td class="border border-gray-300 p-3">QS. An-Nisa: 12</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 p-3 font-semibold">Anak Perempuan</td>
+                                        <td class="border border-gray-300 p-3">1/2 atau 2/3</td>
+                                        <td class="border border-gray-300 p-3">1 orang / 2+ orang (tanpa anak laki-laki)</td>
+                                        <td class="border border-gray-300 p-3">QS. An-Nisa: 11</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 p-3 font-semibold">Cucu Perempuan</td>
+                                        <td class="border border-gray-300 p-3">1/2 atau 2/3 atau 1/6</td>
+                                        <td class="border border-gray-300 p-3">Tergantung kondisi anak perempuan</td>
+                                        <td class="border border-gray-300 p-3">Qiyas pada anak perempuan</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 p-3 font-semibold">Ayah</td>
+                                        <td class="border border-gray-300 p-3">1/6 atau Asabah</td>
+                                        <td class="border border-gray-300 p-3">Ada anak / Tidak ada anak</td>
+                                        <td class="border border-gray-300 p-3">QS. An-Nisa: 11</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 p-3 font-semibold">Ibu</td>
+                                        <td class="border border-gray-300 p-3">1/6 atau 1/3</td>
+                                        <td class="border border-gray-300 p-3">Ada anak/2+ saudara / Tidak ada</td>
+                                        <td class="border border-gray-300 p-3">QS. An-Nisa: 11</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 p-3 font-semibold">Kakek</td>
+                                        <td class="border border-gray-300 p-3">1/6 atau Asabah</td>
+                                        <td class="border border-gray-300 p-3">Sama seperti ayah (jika ayah tidak ada)</td>
+                                        <td class="border border-gray-300 p-3">Qiyas pada ayah</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 p-3 font-semibold">Nenek</td>
+                                        <td class="border border-gray-300 p-3">1/6</td>
+                                        <td class="border border-gray-300 p-3">Jika ibu tidak ada</td>
+                                        <td class="border border-gray-300 p-3">Hadits Shahih</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 p-3 font-semibold">Saudara Perempuan Kandung</td>
+                                        <td class="border border-gray-300 p-3">1/2 atau 2/3</td>
+                                        <td class="border border-gray-300 p-3">1 orang / 2+ orang (tanpa anak & ayah)</td>
+                                        <td class="border border-gray-300 p-3">QS. An-Nisa: 176</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 p-3 font-semibold">Saudara Perempuan Seayah</td>
+                                        <td class="border border-gray-300 p-3">1/2 atau 2/3 atau 1/6</td>
+                                        <td class="border border-gray-300 p-3">Tergantung saudara kandung</td>
+                                        <td class="border border-gray-300 p-3">QS. An-Nisa: 176</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 p-3 font-semibold">Saudara Seibu</td>
+                                        <td class="border border-gray-300 p-3">1/6 atau 1/3</td>
+                                        <td class="border border-gray-300 p-3">1 orang / 2+ orang</td>
+                                        <td class="border border-gray-300 p-3">QS. An-Nisa: 12</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tabel KPK -->
+                    <div class="bg-white border-2 border-green-200 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-4">🔢 Tabel KPK untuk Perhitungan</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-green-700 mb-3">Penyebut Umum:</h4>
+                                <div class="bg-green-50 p-4 rounded-lg">
+                                    <ul class="space-y-2 text-green-600">
+                                        <li><strong>2, 4:</strong> KPK = 4</li>
+                                        <li><strong>2, 3:</strong> KPK = 6</li>
+                                        <li><strong>2, 4, 8:</strong> KPK = 8</li>
+                                        <li><strong>2, 3, 6:</strong> KPK = 6</li>
+                                        <li><strong>3, 4, 6:</strong> KPK = 12</li>
+                                        <li><strong>2, 3, 4, 6:</strong> KPK = 12</li>
+                                        <li><strong>2, 3, 4, 6, 8:</strong> KPK = 24</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-green-700 mb-3">Konversi Pecahan:</h4>
+                                <div class="bg-green-50 p-4 rounded-lg">
+                                    <ul class="space-y-2 text-green-600">
+                                        <li><strong>1/2 =</strong> 12/24, 6/12, 3/6, 2/4</li>
+                                        <li><strong>1/3 =</strong> 8/24, 4/12, 2/6</li>
+                                        <li><strong>1/4 =</strong> 6/24, 3/12</li>
+                                        <li><strong>1/6 =</strong> 4/24, 2/12, 1/6</li>
+                                        <li><strong>1/8 =</strong> 3/24</li>
+                                        <li><strong>2/3 =</strong> 16/24, 8/12, 4/6</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Urutan Asabah -->
+                    <div class="bg-white border-2 border-yellow-200 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-yellow-800 mb-4">👥 Urutan Prioritas Asabah</h3>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border border-gray-300">
+                                <thead class="bg-yellow-100">
+                                    <tr>
+                                        <th class="border border-gray-300 p-3 text-left">Urutan</th>
+                                        <th class="border border-gray-300 p-3 text-left">Kelompok</th>
+                                        <th class="border border-gray-300 p-3 text-left">Anggota</th>
+                                        <th class="border border-gray-300 p-3 text-left">Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white">
+                                    <tr>
+                                        <td class="border border-gray-300 p-3 font-bold text-center">1</td>
+                                        <td class="border border-gray-300 p-3 font-semibold">Keturunan (الفروع)</td>
+                                        <td class="border border-gray-300 p-3">Anak laki-laki, cucu laki-laki dari anak laki-laki</td>
+                                        <td class="border border-gray-300 p-3">Yang lebih dekat menghalangi yang jauh</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 p-3 font-bold text-center">2</td>
+                                        <td class="border border-gray-300 p-3 font-semibold">Asal (الأصول)</td>
+                                        <td class="border border-gray-300 p-3">Ayah, kakek dari pihak ayah</td>
+                                        <td class="border border-gray-300 p-3">Ayah menghalangi kakek</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 p-3 font-bold text-center">3</td>
+                                        <td class="border border-gray-300 p-3 font-semibold">Saudara (الحواشي)</td>
+                                        <td class="border border-gray-300 p-3">Saudara laki-laki kandung, saudara laki-laki seayah</td>
+                                        <td class="border border-gray-300 p-3">Kandung menghalangi seayah</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 p-3 font-bold text-center">4</td>
+                                        <td class="border border-gray-300 p-3 font-semibold">Keponakan</td>
+                                        <td class="border border-gray-300 p-3">Anak laki-laki dari saudara laki-laki kandung/seayah</td>
+                                        <td class="border border-gray-300 p-3">Dari kandung menghalangi dari seayah</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 p-3 font-bold text-center">5</td>
+                                        <td class="border border-gray-300 p-3 font-semibold">Paman</td>
+                                        <td class="border border-gray-300 p-3">Saudara laki-laki ayah (kandung/seayah)</td>
+                                        <td class="border border-gray-300 p-3">Kandung menghalangi seayah</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 p-3 font-bold text-center">6</td>
+                                        <td class="border border-gray-300 p-3 font-semibold">Sepupu</td>
+                                        <td class="border border-gray-300 p-3">Anak laki-laki dari paman</td>
+                                        <td class="border border-gray-300 p-3">Dari paman kandung menghalangi dari paman seayah</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Step Details -->
+    <div id="stepModal" class="modal">
+        <div class="modal-content">
+            <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-t-xl">
+                <div class="flex justify-between items-center">
+                    <h2 id="stepTitle" class="text-2xl font-bold"></h2>
+                    <button class="text-white hover:text-gray-200 text-2xl" onclick="closeModal()">&times;</button>
+                </div>
+            </div>
+            <div id="stepContent" class="p-6"></div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Management
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Step Detail Modal
+        function showStepDetail(stepNumber) {
+            const stepDetails = {
+                1: {
+                    title: "Langkah 1: Identifikasi Ahli Waris",
+                    content: `
+                        <div class="space-y-6">
+                            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-blue-800 mb-3">Tujuan Langkah Ini</h3>
+                                <p class="text-blue-700">Menentukan siapa saja yang berhak menerima warisan dan mengklasifikasikan mereka berdasarkan cara mereka menerima warisan.</p>
+                            </div>
+
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="bg-white border-2 border-blue-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-blue-700 mb-2">Dzawil Furudh</h4>
+                                    <p class="text-blue-600 text-sm mb-3">Ahli waris dengan bagian tertentu yang sudah ditetapkan</p>
+                                    <ul class="list-disc list-inside text-blue-600 text-sm space-y-1">
+                                        <li>Suami/Istri</li>
+                                        <li>Anak perempuan</li>
+                                        <li>Ayah/Ibu (kondisi tertentu)</li>
+                                        <li>Saudara perempuan</li>
+                                        <li>Kakek/Nenek</li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-white border-2 border-green-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-green-700 mb-2">Asabah</h4>
+                                    <p class="text-green-600 text-sm mb-3">Ahli waris yang mendapat sisa harta</p>
+                                    <ul class="list-disc list-inside text-green-600 text-sm space-y-1">
+                                        <li>Anak laki-laki</li>
+                                        <li>Ayah (kondisi tertentu)</li>
+                                        <li>Saudara laki-laki</li>
+                                        <li>Paman</li>
+                                        <li>Keponakan laki-laki</li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-white border-2 border-yellow-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-yellow-700 mb-2">Dzawil Arham</h4>
+                                    <p class="text-yellow-600 text-sm mb-3">Kerabat jauh (jika tidak ada yang lain)</p>
+                                    <ul class="list-disc list-inside text-yellow-600 text-sm space-y-1">
+                                        <li>Cucu dari anak perempuan</li>
+                                        <li>Kakek maternal</li>
+                                        <li>Paman maternal</li>
+                                        <li>Bibi</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-yellow-800 mb-2">Tips Praktis:</h3>
+                                <ul class="list-disc list-inside text-yellow-700 space-y-1">
+                                    <li>Buat daftar semua kerabat yang masih hidup</li>
+                                    <li>Periksa apakah ada penghalang warisan (pembunuhan, beda agama)</li>
+                                    <li>Tentukan hubungan kekerabatan dengan jelas</li>
+                                    <li>Klasifikasikan berdasarkan jenis ahli waris</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                2: {
+                    title: "Langkah 2: Tentukan Bagian Dzawil Furudh",
+                    content: `
+                        <div class="space-y-6">
+                            <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-green-800 mb-3">Tujuan Langkah Ini</h3>
+                                <p class="text-green-700">Menentukan bagian yang sudah ditetapkan dalam Al-Quran dan Hadits untuk setiap dzawil furudh.</p>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white border-2 border-green-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-green-700 mb-3">Bagian Suami:</h4>
+                                    <ul class="space-y-2 text-green-600 text-sm">
+                                        <li><strong>1/2:</strong> Jika istri tidak meninggalkan anak atau cucu dari anak laki-laki</li>
+                                        <li><strong>1/4:</strong> Jika istri meninggalkan anak atau cucu dari anak laki-laki</li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-white border-2 border-green-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-green-700 mb-3">Bagian Istri:</h4>
+                                    <ul class="space-y-2 text-green-600 text-sm">
+                                        <li><strong>1/4:</strong> Jika suami tidak meninggalkan anak atau cucu dari anak laki-laki</li>
+                                        <li><strong>1/8:</strong> Jika suami meninggalkan anak atau cucu dari anak laki-laki</li>
+                                        <li><em>Jika ada beberapa istri, bagian dibagi rata</em></li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-white border-2 border-green-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-green-700 mb-3">Bagian Anak Perempuan:</h4>
+                                    <ul class="space-y-2 text-green-600 text-sm">
+                                        <li><strong>1/2:</strong> Jika hanya 1 anak perempuan (tanpa anak laki-laki)</li>
+                                        <li><strong>2/3:</strong> Jika 2+ anak perempuan (tanpa anak laki-laki)</li>
+                                        <li><strong>Asabah:</strong> Jika ada anak laki-laki (perbandingan 1:2)</li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-white border-2 border-green-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-green-700 mb-3">Bagian Orang Tua:</h4>
+                                    <ul class="space-y-2 text-green-600 text-sm">
+                                        <li><strong>Ayah:</strong> 1/6 (ada anak) atau Asabah (tidak ada anak)</li>
+                                        <li><strong>Ibu:</strong> 1/6 (ada anak/2+ saudara) atau 1/3 (tidak ada)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-blue-800 mb-2">Cara Menentukan Bagian:</h3>
+                                <ol class="list-decimal list-inside text-blue-700 space-y-1">
+                                    <li>Lihat jenis ahli waris (suami, istri, anak, dll.)</li>
+                                    <li>Periksa kondisi yang mempengaruhi bagian (ada anak atau tidak)</li>
+                                    <li>Tentukan bagian sesuai tabel referensi</li>
+                                    <li>Catat semua bagian untuk langkah selanjutnya</li>
+                                </ol>
+                            </div>
+                        </div>
+                    `
+                },
+                3: {
+                    title: "Langkah 3: Cari Penyebut Persekutuan",
+                    content: `
+                        <div class="space-y-6">
+                            <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-yellow-800 mb-3">Tujuan Langkah Ini</h3>
+                                <p class="text-yellow-700">Menyamakan penyebut semua pecahan agar dapat dijumlahkan dengan mudah.</p>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white border-2 border-yellow-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-yellow-700 mb-3">Langkah-langkah:</h4>
+                                    <ol class="list-decimal list-inside text-yellow-600 space-y-2">
+                                        <li>Kumpulkan semua penyebut dari bagian dzawil furudh</li>
+                                        <li>Cari KPK (Kelipatan Persekutuan Kecil) dari penyebut-penyebut tersebut</li>
+                                        <li>Ubah semua pecahan ke penyebut yang sama</li>
+                                        <li>Siap untuk dijumlahkan</li>
+                                    </ol>
+                                </div>
+
+                                <div class="bg-white border-2 border-yellow-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-yellow-700 mb-3">Contoh Praktis:</h4>
+                                    <div class="space-y-2 text-yellow-600 text-sm">
+                                        <p><strong>Bagian:</strong> Istri 1/8, Anak perempuan 1/2, Ayah 1/6</p>
+                                        <p><strong>Penyebut:</strong> 8, 2, 6</p>
+                                        <p><strong>KPK:</strong> 24</p>
+                                        <p><strong>Hasil:</strong></p>
+                                        <ul class="list-disc list-inside ml-4">
+                                            <li>Istri: 1/8 = 3/24</li>
+                                            <li>Anak perempuan: 1/2 = 12/24</li>
+                                            <li>Ayah: 1/6 = 4/24</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white border-2 border-blue-200 rounded-lg p-4">
+                                <h4 class="font-semibold text-blue-700 mb-3">Tabel KPK Umum:</h4>
+                                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                    <div>
+                                        <ul class="space-y-1 text-blue-600">
+                                            <li><strong>2, 4:</strong> KPK = 4</li>
+                                            <li><strong>2, 3:</strong> KPK = 6</li>
+                                            <li><strong>2, 4, 8:</strong> KPK = 8</li>
+                                            <li><strong>2, 3, 6:</strong> KPK = 6</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <ul class="space-y-1 text-blue-600">
+                                            <li><strong>3, 4, 6:</strong> KPK = 12</li>
+                                            <li><strong>2, 3, 4, 6:</strong> KPK = 12</li>
+                                            <li><strong>2, 3, 4, 6, 8:</strong> KPK = 24</li>
+                                            <li><strong>2, 3, 4, 6, 8, 12:</strong> KPK = 24</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-red-800 mb-2">Tips Menghitung KPK:</h3>
+                                <ul class="list-disc list-inside text-red-700 space-y-1">
+                                    <li>Mulai dari angka terbesar, cek apakah bisa dibagi semua penyebut</li>
+                                    <li>Jika tidak, kalikan dengan 2, 3, dst. sampai ketemu</li>
+                                    <li>Atau gunakan faktorisasi prima untuk angka yang besar</li>
+                                    <li>Dalam warisan Islam, KPK biasanya 6, 12, atau 24</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                4: {
+                    title: "Langkah 4: Hitung Total Bagian",
+                    content: `
+                        <div class="space-y-6">
+                            <div class="bg-purple-50 border-l-4 border-purple-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-purple-800 mb-3">Tujuan Langkah Ini</h3>
+                                <p class="text-purple-700">Menjumlahkan semua bagian dzawil furudh untuk mengetahui apakah ada sisa, pas, atau kelebihan.</p>
+                            </div>
+
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="bg-white border-2 border-green-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-green-700 mb-2">Total < Penyebut</h4>
+                                    <p class="text-green-600 text-sm mb-2">Ada sisa untuk asabah atau radd</p>
+                                    <div class="bg-green-50 p-2 rounded text-xs">
+                                        <strong>Contoh:</strong><br>
+                                        Total = 10/12<br>
+                                        Sisa = 2/12 untuk asabah
+                                    </div>
+                                </div>
+
+                                <div class="bg-white border-2 border-blue-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-blue-700 mb-2">Total = Penyebut</h4>
+                                    <p class="text-blue-600 text-sm mb-2">Harta habis untuk dzawil furudh</p>
+                                    <div class="bg-blue-50 p-2 rounded text-xs">
+                                        <strong>Contoh:</strong><br>
+                                        Total = 12/12<br>
+                                        Tidak ada sisa
+                                    </div>
+                                </div>
+
+                                <div class="bg-white border-2 border-red-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-red-700 mb-2">Total > Penyebut</h4>
+                                    <p class="text-red-600 text-sm mb-2">Terjadi aul (pengurangan)</p>
+                                    <div class="bg-red-50 p-2 rounded text-xs">
+                                        <strong>Contoh:</strong><br>
+                                        Total = 27/24<br>
+                                        Perlu aul ke 27
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white border-2 border-purple-200 rounded-lg p-4">
+                                <h4 class="font-semibold text-purple-700 mb-3">Contoh Perhitungan Detail:</h4>
+                                
+                                <div class="space-y-4">
+                                    <div class="bg-purple-50 p-3 rounded">
+                                        <h5 class="font-semibold text-purple-700">Kasus: Istri, 2 anak perempuan, ayah, ibu</h5>
+                                        <div class="mt-2 text-sm text-purple-600">
+                                            <p><strong>Bagian masing-masing:</strong></p>
+                                            <ul class="list-disc list-inside ml-4 space-y-1">
+                                                <li>Istri: 1/8 = 3/24</li>
+                                                <li>2 anak perempuan: 2/3 = 16/24</li>
+                                                <li>Ayah: 1/6 = 4/24</li>
+                                                <li>Ibu: 1/6 = 4/24</li>
+                                            </ul>
+                                            <p class="mt-2"><strong>Total: 3 + 16 + 4 + 4 = 27/24</strong></p>
+                                            <p class="text-red-600"><strong>Kesimpulan: Terjadi aul (27 > 24)</strong></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-green-50 p-3 rounded">
+                                        <h5 class="font-semibold text-green-700">Kasus: Istri, 2 anak laki-laki</h5>
+                                        <div class="mt-2 text-sm text-green-600">
+                                            <p><strong>Bagian masing-masing:</strong></p>
+                                            <ul class="list-disc list-inside ml-4 space-y-1">
+                                                <li>Istri: 1/8 = 1/8</li>
+                                                <li>2 anak laki-laki: Asabah (sisa)</li>
+                                            </ul>
+                                            <p class="mt-2"><strong>Total dzawil furudh: 1/8</strong></p>
+                                            <p class="text-green-600"><strong>Sisa untuk asabah: 7/8</strong></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-yellow-800 mb-2">Langkah Selanjutnya:</h3>
+                                <ul class="list-disc list-inside text-yellow-700 space-y-1">
+                                    <li><strong>Jika ada sisa:</strong> Lanjut ke pembagian asabah</li>
+                                    <li><strong>Jika pas:</strong> Langsung hitung nilai rupiah</li>
+                                    <li><strong>Jika aul:</strong> Sesuaikan dengan penyebut baru</li>
+                                    <li><strong>Jika hanya dzawil furudh dan ada sisa:</strong> Pertimbangkan radd</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                5: {
+                    title: "Langkah 5: Bagikan Sisa untuk Asabah",
+                    content: `
+                        <div class="space-y-6">
+                            <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-red-800 mb-3">Tujuan Langkah Ini</h3>
+                                <p class="text-red-700">Memberikan sisa harta kepada asabah sesuai dengan urutan prioritas dan aturan pembagian.</p>
+                            </div>
+
+                            <div class="bg-white border-2 border-red-200 rounded-lg p-4">
+                                <h4 class="font-semibold text-red-700 mb-3">Urutan Prioritas Asabah:</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center bg-red-50 p-3 rounded">
+                                        <span class="bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">1</span>
+                                        <div>
+                                            <strong class="text-red-700">Keturunan (الفروع)</strong>
+                                            <p class="text-red-600 text-sm">Anak laki-laki, cucu laki-laki dari anak laki-laki</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center bg-red-50 p-3 rounded">
+                                        <span class="bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">2</span>
+                                        <div>
+                                            <strong class="text-red-700">Asal (الأصول)</strong>
+                                            <p class="text-red-600 text-sm">Ayah, kakek dari pihak ayah</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center bg-red-50 p-3 rounded">
+                                        <span class="bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">3</span>
+                                        <div>
+                                            <strong class="text-red-700">Saudara (الحواشي)</strong>
+                                            <p class="text-red-600 text-sm">Saudara laki-laki kandung, saudara laki-laki seayah</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center bg-red-50 p-3 rounded">
+                                        <span class="bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">4</span>
+                                        <div>
+                                            <strong class="text-red-700">Paman & Keturunannya</strong>
+                                            <p class="text-red-600 text-sm">Paman, sepupu laki-laki</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white border-2 border-blue-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-blue-700 mb-3">Aturan Pembagian Asabah:</h4>
+                                    <ul class="space-y-2 text-blue-600 text-sm">
+                                        <li><strong>Yang lebih dekat menghalangi yang jauh</strong><br>
+                                        <em>Anak laki-laki menghalangi cucu laki-laki</em></li>
+                                        <li><strong>Yang lebih kuat menghalangi yang lemah</strong><br>
+                                        <em>Saudara kandung menghalangi saudara seayah</em></li>
+                                        <li><strong>Dalam tingkat yang sama, dibagi rata</strong><br>
+                                        <em>2 anak laki-laki mendapat bagian sama</em></li>
+                                        <li><strong>Asabah bil ghair: laki-laki 2x perempuan</strong><br>
+                                        <em>Anak laki-laki dan perempuan bersama</em></li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-white border-2 border-green-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-green-700 mb-3">Contoh Pembagian:</h4>
+                                    <div class="space-y-3 text-sm">
+                                        <div class="bg-green-50 p-2 rounded">
+                                            <strong class="text-green-700">Kasus 1:</strong>
+                                            <p class="text-green-600">Sisa 7/8 untuk 2 anak laki-laki</p>
+                                            <p class="text-green-600">Masing-masing: 7/16</p>
+                                        </div>
+                                        <div class="bg-green-50 p-2 rounded">
+                                            <strong class="text-green-700">Kasus 2:</strong>
+                                            <p class="text-green-600">Sisa 1/2 untuk 1 anak laki-laki + 1 anak perempuan</p>
+                                            <p class="text-green-600">Laki-laki: 1/3, Perempuan: 1/6</p>
+                                        </div>
+                                        <div class="bg-green-50 p-2 rounded">
+                                            <strong class="text-green-700">Kasus 3:</strong>
+                                            <p class="text-green-600">Sisa 1/3 untuk ayah (sendirian)</p>
+                                            <p class="text-green-600">Ayah: 1/3 (seluruh sisa)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-yellow-800 mb-2">Kasus Khusus:</h3>
+                                <ul class="list-disc list-inside text-yellow-700 space-y-1">
+                                    <li><strong>Tidak ada asabah:</strong> Pertimbangkan radd untuk dzawil furudh</li>
+                                    <li><strong>Asabah terhalang:</strong> Cek urutan prioritas berikutnya</li>
+                                    <li><strong>Aul terjadi:</strong> Asabah tidak mendapat apa-apa</li>
+                                    <li><strong>Asabah ma'al ghair:</strong> Saudara perempuan dengan anak perempuan</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                6: {
+                    title: "Langkah 6: Hitung Nilai Rupiah",
+                    content: `
+                        <div class="space-y-6">
+                            <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-indigo-800 mb-3">Tujuan Langkah Ini</h3>
+                                <p class="text-indigo-700">Mengkonversi bagian pecahan menjadi nilai rupiah berdasarkan total harta warisan.</p>
+                            </div>
+
+                            <div class="bg-white border-2 border-indigo-200 rounded-lg p-4">
+                                <h4 class="font-semibold text-indigo-700 mb-3">Rumus Dasar:</h4>
+                                <div class="bg-indigo-50 p-4 rounded text-center">
+                                    <div class="text-lg font-bold text-indigo-800 mb-2">
+                                        Bagian Ahli Waris = (Bagian Pecahan ÷ Total Bagian) × Total Harta
+                                    </div>
+                                    <p class="text-indigo-600 text-sm">atau</p>
+                                    <div class="text-lg font-bold text-indigo-800 mt-2">
+                                        Bagian Ahli Waris = (Pembilang ÷ Penyebut Akhir) × Total Harta
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white border-2 border-green-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-green-700 mb-3">Contoh Kasus Normal:</h4>
+                                    <div class="bg-green-50 p-3 rounded text-sm">
+                                        <p><strong>Data:</strong></p>
+                                        <ul class="list-disc list-inside text-green-600 space-y-1">
+                                            <li>Total harta: Rp 120.000.000</li>
+                                            <li>Istri: 1/8</li>
+                                            <li>2 anak laki-laki: 7/8 (sisa)</li>
+                                        </ul>
+                                        <p class="mt-2"><strong>Perhitungan:</strong></p>
+                                        <ul class="list-disc list-inside text-green-600 space-y-1">
+                                            <li>Istri: 1/8 × 120jt = 15jt</li>
+                                            <li>Anak laki-laki 1: 7/16 × 120jt = 52,5jt</li>
+                                            <li>Anak laki-laki 2: 7/16 × 120jt = 52,5jt</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white border-2 border-red-200 rounded-lg p-4">
+                                    <h4 class="font-semibold text-red-700 mb-3">Contoh Kasus Aul:</h4>
+                                    <div class="bg-red-50 p-3 rounded text-sm">
+                                        <p><strong>Data:</strong></p>
+                                        <ul class="list-disc list-inside text-red-600 space-y-1">
+                                            <li>Total harta: Rp 240.000.000</li>
+                                            <li>Total bagian: 27/24 (aul)</li>
+                                            <li>Penyebut akhir: 27</li>
+                                        </ul>
+                                        <p class="mt-2"><strong>Perhitungan:</strong></p>
+                                        <ul class="list-disc list-inside text-red-600 space-y-1">
+                                            <li>Istri: 3/27 × 240jt = 26,67jt</li>
+                                            <li>2 anak perempuan: 16/27 × 240jt = 142,22jt</li>
+                                            <li>Ayah: 4/27 × 240jt = 35,56jt</li>
+                                            <li>Ibu: 4/27 × 240jt = 35,56jt</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white border-2 border-yellow-200 rounded-lg p-4">
+                                <h4 class="font-semibold text-yellow-700 mb-3">Tips Praktis:</h4>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="font-semibold text-yellow-700 mb-2">Perhitungan:</h5>
+                                        <ul class="list-disc list-inside text-yellow-600 text-sm space-y-1">
+                                            <li>Gunakan kalkulator untuk akurasi</li>
+                                            <li>Bulatkan ke rupiah terdekat</li>
+                                            <li>Periksa total = harta awal</li>
+                                            <li>Dokumentasikan setiap langkah</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-yellow-700 mb-2">Verifikasi:</h5>
+                                        <ul class="list-disc list-inside text-yellow-600 text-sm space-y-1">
+                                            <li>Jumlahkan semua bagian</li>
+                                            <li>Harus sama dengan total harta</li>
+                                            <li>Jika beda, cek perhitungan</li>
+                                            <li>Perhatikan pembulatan</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                                <h3 class="text-lg font-semibold text-blue-800 mb-2">Contoh Lengkap:</h3>
+                                <div class="bg-white p-4 rounded border text-sm">
+                                    <p><strong>Kasus:</strong> Ayah meninggal, harta Rp 360.000.000</p>
+                                    <p><strong>Ahli waris:</strong> Istri, 1 anak laki-laki, 1 anak perempuan</p>
+                                    <div class="mt-3 space-y-2">
+                                        <p><strong>Langkah 1-5:</strong> Istri 1/8, anak-anak 7/8 (asabah bil ghair)</p>
+                                        <p><strong>Pembagian asabah:</strong> Laki-laki 2 bagian, perempuan 1 bagian (total 3 bagian)</p>
+                                        <p><strong>Perhitungan akhir:</strong></p>
+                                        <ul class="list-disc list-inside ml-4 space-y-1 text-blue-600">
+                                            <li>Istri: 1/8 × 360jt = 45.000.000</li>
+                                            <li>Anak laki-laki: (2/3 × 7/8) × 360jt = 210.000.000</li>
+                                            <li>Anak perempuan: (1/3 × 7/8) × 360jt = 105.000.000</li>
+                                            <li><strong>Total: 360.000.000 ✓</strong></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+
+            const modal = document.getElementById('stepModal');
+            const title = document.getElementById('stepTitle');
+            const content = document.getElementById('stepContent');
+
+            title.textContent = stepDetails[stepNumber].title;
+            content.innerHTML = stepDetails[stepNumber].content;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('stepModal').style.display = 'none';
+        }
+
+        // Kalkulator Warisan
+        function hitungWarisan() {
+            const totalHarta = parseInt(document.getElementById('totalHarta').value) || 0;
+            const jenisKelamin = document.getElementById('jenisKelamin').value;
+            const statusNikah = document.getElementById('statusNikah').value;
+            
+            // Ambil data ahli waris
+            const pasangan = parseInt(document.getElementById('pasangan').value) || 0;
+            const anakLaki = parseInt(document.getElementById('anakLaki').value) || 0;
+            const anakPerempuan = parseInt(document.getElementById('anakPerempuan').value) || 0;
+            const ayah = parseInt(document.getElementById('ayah').value) || 0;
+            const ibu = parseInt(document.getElementById('ibu').value) || 0;
+            const saudaraLaki = parseInt(document.getElementById('saudaraLaki').value) || 0;
+            const saudaraPerempuan = parseInt(document.getElementById('saudaraPerempuan').value) || 0;
+            const kakek = parseInt(document.getElementById('kakek').value) || 0;
+
+            if (totalHarta <= 0) {
+                document.getElementById('hasilKalkulator').innerHTML = `
+                    <div class="text-red-600 p-4">
+                        <p class="font-semibold">❌ Error</p>
+                        <p>Mohon masukkan total harta yang valid</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Hitung warisan
+            const hasil = hitungPembagianWarisan({
+                totalHarta, jenisKelamin, statusNikah,
+                pasangan, anakLaki, anakPerempuan, ayah, ibu,
+                saudaraLaki, saudaraPerempuan, kakek
+            });
+
+            // Tampilkan hasil
+            tampilkanHasilKalkulator(hasil);
+        }
+
+        function hitungPembagianWarisan(data) {
+            const { totalHarta, jenisKelamin, statusNikah, pasangan, anakLaki, anakPerempuan, ayah, ibu, saudaraLaki, saudaraPerempuan, kakek } = data;
+            
+            let hasil = {
+                ahliWaris: [],
+                totalBagian: 0,
+                penyebut: 24, // Default penyebut
+                aul: false,
+                radd: false,
+                keterangan: []
+            };
+
+            const adaAnak = anakLaki > 0 || anakPerempuan > 0;
+            const adaSaudara = saudaraLaki + saudaraPerempuan >= 2;
+
+            // Hitung bagian dzawil furudh
+            if (pasangan > 0 && statusNikah === 'menikah') {
+                if (jenisKelamin === 'laki-laki') {
+                    // Istri
+                    const bagian = adaAnak ? 3 : 6; // 1/8 atau 1/4 dalam basis 24
+                    hasil.ahliWaris.push({
+                        nama: pasangan > 1 ? `${pasangan} Istri` : 'Istri',
+                        jenis: 'Dzawil Furudh',
+                        bagianPecahan: adaAnak ? '1/8' : '1/4',
+                        bagianAngka: bagian,
+                        nilaiRupiah: 0
+                    });
+                    hasil.totalBagian += bagian;
+                } else {
+                    // Suami
+                    const bagian = adaAnak ? 6 : 12; // 1/4 atau 1/2 dalam basis 24
+                    hasil.ahliWaris.push({
+                        nama: 'Suami',
+                        jenis: 'Dzawil Furudh',
+                        bagianPecahan: adaAnak ? '1/4' : '1/2',
+                        bagianAngka: bagian,
+                        nilaiRupiah: 0
+                    });
+                    hasil.totalBagian += bagian;
+                }
+            }
+
+            // Anak perempuan
+            if (anakPerempuan > 0 && anakLaki === 0) {
+                const bagian = anakPerempuan === 1 ? 12 : 16; // 1/2 atau 2/3 dalam basis 24
+                hasil.ahliWaris.push({
+                    nama: anakPerempuan === 1 ? 'Anak Perempuan' : `${anakPerempuan} Anak Perempuan`,
+                    jenis: 'Dzawil Furudh',
+                    bagianPecahan: anakPerempuan === 1 ? '1/2' : '2/3',
+                    bagianAngka: bagian,
+                    nilaiRupiah: 0
+                });
+                hasil.totalBagian += bagian;
+            }
+
+            // Ayah
+            if (ayah > 0) {
+                if (adaAnak) {
+                    // Dzawil furudh 1/6
+                    hasil.ahliWaris.push({
+                        nama: 'Ayah',
+                        jenis: 'Dzawil Furudh',
+                        bagianPecahan: '1/6',
+                        bagianAngka: 4,
+                        nilaiRupiah: 0
+                    });
+                    hasil.totalBagian += 4;
+                } else {
+                    // Asabah
+                    hasil.ahliWaris.push({
+                        nama: 'Ayah',
+                        jenis: 'Asabah',
+                        bagianPecahan: 'Sisa',
+                        bagianAngka: 0, // Akan dihitung nanti
+                        nilaiRupiah: 0
+                    });
+                }
+            }
+
+            // Ibu
+            if (ibu > 0) {
+                const bagian = (adaAnak || adaSaudara) ? 4 : 8; // 1/6 atau 1/3 dalam basis 24
+                hasil.ahliWaris.push({
+                    nama: 'Ibu',
+                    jenis: 'Dzawil Furudh',
+                    bagianPecahan: (adaAnak || adaSaudara) ? '1/6' : '1/3',
+                    bagianAngka: bagian,
+                    nilaiRupiah: 0
+                });
+                hasil.totalBagian += bagian;
+            }
+
+            // Cek aul
+            if (hasil.totalBagian > hasil.penyebut) {
+                hasil.aul = true;
+                hasil.penyebut = hasil.totalBagian;
+                hasil.keterangan.push(`Terjadi aul: penyebut berubah menjadi ${hasil.totalBagian}`);
+            }
+
+            // Hitung sisa untuk asabah
+            const sisa = hasil.penyebut - hasil.totalBagian;
+            
+            // Bagikan sisa untuk asabah
+            if (sisa > 0) {
+                // Anak laki-laki dan perempuan bersama (asabah bil ghair)
+                if (anakLaki > 0 && anakPerempuan > 0) {
+                    const totalBagianAnak = (anakLaki * 2) + anakPerempuan;
+                    const bagianPerAnak = sisa / totalBagianAnak;
+                    
+                    hasil.ahliWaris.push({
+                        nama: anakLaki === 1 ? 'Anak Laki-laki' : `${anakLaki} Anak Laki-laki`,
+                        jenis: 'Asabah bil Ghair',
+                        bagianPecahan: `${anakLaki * 2}/${totalBagianAnak} dari sisa`,
+                        bagianAngka: bagianPerAnak * 2 * anakLaki,
+                        nilaiRupiah: 0
+                    });
+                    
+                    // Update anak perempuan menjadi asabah
+                    const anakPerempuanIndex = hasil.ahliWaris.findIndex(a => a.nama.includes('Anak Perempuan'));
+                    if (anakPerempuanIndex >= 0) {
+                        hasil.ahliWaris[anakPerempuanIndex] = {
+                            nama: anakPerempuan === 1 ? 'Anak Perempuan' : `${anakPerempuan} Anak Perempuan`,
+                            jenis: 'Asabah bil Ghair',
+                            bagianPecahan: `${anakPerempuan}/${totalBagianAnak} dari sisa`,
+                            bagianAngka: bagianPerAnak * anakPerempuan,
+                            nilaiRupiah: 0
+                        };
+                        hasil.totalBagian -= 12; // Kurangi bagian dzawil furudh sebelumnya
+                    }
+                    
+                    hasil.totalBagian += sisa;
+                }
+                // Hanya anak laki-laki
+                else if (anakLaki > 0) {
+                    hasil.ahliWaris.push({
+                        nama: anakLaki === 1 ? 'Anak Laki-laki' : `${anakLaki} Anak Laki-laki`,
+                        jenis: 'Asabah',
+                        bagianPecahan: 'Sisa',
+                        bagianAngka: sisa,
+                        nilaiRupiah: 0
+                    });
+                    hasil.totalBagian += sisa;
+                }
+                // Ayah sebagai asabah
+                else if (ayah > 0 && !adaAnak) {
+                    const ayahIndex = hasil.ahliWaris.findIndex(a => a.nama === 'Ayah');
+                    if (ayahIndex >= 0) {
+                        hasil.ahliWaris[ayahIndex].bagianAngka = sisa;
+                        hasil.totalBagian += sisa;
+                    }
+                }
+                // Radd (jika hanya dzawil furudh dan tidak ada suami/istri)
+                else if (pasangan === 0) {
+                    hasil.radd = true;
+                    hasil.keterangan.push(`Terjadi radd: sisa ${sisa}/${hasil.penyebut} dikembalikan kepada dzawil furudh`);
+                    
+                    // Distribusikan sisa secara proporsional
+                    const totalDzawilFurudh = hasil.totalBagian;
+                    hasil.ahliWaris.forEach(ahli => {
+                        if (ahli.jenis === 'Dzawil Furudh') {
+                            const tambahanRadd = (ahli.bagianAngka / totalDzawilFurudh) * sisa;
+                            ahli.bagianAngka += tambahanRadd;
+                        }
+                    });
+                    hasil.totalBagian += sisa;
+                }
+            }
+
+            // Hitung nilai rupiah
+            hasil.ahliWaris.forEach(ahli => {
+                ahli.nilaiRupiah = Math.round((ahli.bagianAngka / hasil.penyebut) * totalHarta);
+            });
+
+            return hasil;
+        }
+
+        function tampilkanHasilKalkulator(hasil) {
+            const container = document.getElementById('hasilKalkulator');
+            
+            let html = `
+                <div class="space-y-6">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-green-800 mb-2">💰 Hasil Perhitungan Warisan</h3>
+                        <p class="text-gray-600">Total Harta: Rp ${hasil.ahliWaris.reduce((sum, ahli) => sum + ahli.nilaiRupiah, 0).toLocaleString('id-ID')}</p>
+                    </div>
+            `;
+
+            if (hasil.keterangan.length > 0) {
+                html += `
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                        <h4 class="font-semibold text-yellow-800 mb-2">⚠️ Keterangan Khusus:</h4>
+                        <ul class="list-disc list-inside text-yellow-700 space-y-1">
+                            ${hasil.keterangan.map(ket => `<li>${ket}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            html += `
+                <div class="space-y-3">
+                    ${hasil.ahliWaris.map(ahli => `
+                        <div class="bg-white border-2 border-gray-200 rounded-lg p-4 flex justify-between items-center">
+                            <div>
+                                <h4 class="font-semibold text-gray-800">${ahli.nama}</h4>
+                                <p class="text-sm text-gray-600">${ahli.jenis} - ${ahli.bagianPecahan}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xl font-bold text-green-700">Rp ${ahli.nilaiRupiah.toLocaleString('id-ID')}</div>
+                                <div class="text-sm text-gray-500">${ahli.bagianAngka}/${hasil.penyebut}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="bg-green-100 border-2 border-green-300 rounded-lg p-4 text-center">
+                    <div class="text-lg font-bold text-green-800">
+                        ✅ Total Terdistribusi: Rp ${hasil.ahliWaris.reduce((sum, ahli) => sum + ahli.nilaiRupiah, 0).toLocaleString('id-ID')}
+                    </div>
+                    <div class="text-sm text-green-600 mt-1">
+                        Penyebut akhir: ${hasil.penyebut} ${hasil.aul ? '(setelah aul)' : ''} ${hasil.radd ? '(setelah radd)' : ''}
+                    </div>
+                </div>
+            </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('stepModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize with default calculation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default values and calculate
+            setTimeout(() => {
+                hitungWarisan();
+            }, 500);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9728947273d09d12',t:'MTc1NTc2MzA0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
